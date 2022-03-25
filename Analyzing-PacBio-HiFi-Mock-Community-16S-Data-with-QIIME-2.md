@@ -1,4 +1,3 @@
-# Analyzing PacBio HiFi Mock Community 16S Data with `QIIME 2`
 Updated 2022-3-26
 
 - [Analyzing PacBio HiFi Mock Community 16S Data with `QIIME 2`](#analyzing-pacbio-hifi-mock-community-16s-data-with-qiime-2)
