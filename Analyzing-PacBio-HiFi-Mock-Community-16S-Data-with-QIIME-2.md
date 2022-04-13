@@ -1,4 +1,5 @@
-Updated 2022-3-26
+Updated 2022-3-26: First upload
+Updated 2022-4-13: Example instruction to use other databases
 
 - [Analyzing PacBio HiFi Mock Community 16S Data with `QIIME 2`](#analyzing-pacbio-hifi-mock-community-16s-data-with-qiime-2)
   - [Introduction](#introduction)
@@ -228,6 +229,43 @@ The top 5 rows in `QIIME 2 View` for example showed the ASVs IDs and the taxonom
 
 * Additional knowledge: If you use DADA2 to classify, the default recommendation for species assignment is to use `assignSpecies` which requires perfect match between the ASVs and the reference sequences. While this is important for shorter amplicons such as V3-V4 to reduce false-positives, it may not work well with full-length 16S sequencing. See this GitHub issue for example: <https://github.com/benjjneb/dada2/issues/990>
 * Tips: `qiime feature-table filter-features` can be used to filter out features (ASVs) that have extremely low abundance (e.g. singletons)
+* Bonus subject: If you wish to use other database such as GTDB for classification, this is an example of importing the GTDB genome FASTA and taxonomy file into `qza` format to use with `VSEARCH`. Note that the instruction below was tested with GTDB r202, so it may require changes if you wish to use other versions of the database.
+
+``` bash
+# Here we will use the all genomes FASTA file from GTDB. You can also use
+# the GTDB representative sequences but the amount of sequences are already
+# collapsed in that set of data, so the consensus method of VSEARCH
+# classification may have low "confidence" due to low number of hits and
+# will require you to optimize the parameter.
+
+# Extract the taxonomy sequences from the GTDB FASTA header using awk. Take
+# a look at how the taxonomies are formatted and you can similarly
+# generate such a taxonomy file for any database.
+grep "^>" ssu_all_r202.fna | \
+    awk '{print gensub(/^>(.*)/, "\\1", "g", $1),gensub(/^>.*\ (d__.*)\ \[.*\[.*\[.*/, "\\1", "g", $0)}' OFS=$'\t' > ssu_all_r202.taxonomy.tsv
+
+# Import the taxonomy
+qiime tools import  --type 'FeatureData[Taxonomy]' \
+    --input-path ssu_all_r202.taxonomy.tsv \
+    --output-path ssu_all_r202.taxonomy.qza \
+    --input-format HeaderlessTSVTaxonomyFormat
+
+# Import the genome FASTA
+qiime tools import --type 'FeatureData[Sequence]' \
+    --input-path ssu_all_r202.fna \
+    --output-path ssu_all_r202.qza
+
+# Classify with VSEARCH. You may have to play around with the parameters to find out what
+# works best for your sample
+qiime feature-classifier classify-consensus-vsearch \
+    --o-classification ./taxonomy.vsearch.qza  \
+    --i-query ../dada2-ccs_rep.qza \
+    --i-reference-reads bac120_ssu_reps_r202.qza \
+    --i-reference-taxonomy bac120_taxonomy.qza \
+    --p-threads 8 \
+    --p-maxrejects 100 --p-maxaccepts 20 \
+    --p-perc-identity 0.97
+```
 
 ***
 
