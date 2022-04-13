@@ -1,5 +1,5 @@
-Updated 2022-3-26: First upload
-Updated 2022-4-13: Example instruction to use other databases
+* Updated 2022-3-26: First upload
+* Updated 2022-4-13: Example instruction to use other databases
 
 - [Analyzing PacBio HiFi Mock Community 16S Data with `QIIME 2`](#analyzing-pacbio-hifi-mock-community-16s-data-with-qiime-2)
   - [Introduction](#introduction)
