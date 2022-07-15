@@ -1,6 +1,9 @@
 * Updated 2022-3-26: First upload
 * Updated 2022-4-13: Example instruction to use other databases
 
+* This tutorial contains a step-by-step guide on using `QIIME 2` to analyze PacBio's HiFi 16S data. The `pb-16S-nf` pipeline
+simplify these steps into a single easy-to-use pipeline.
+
 - [Analyzing PacBio HiFi Mock Community 16S Data with `QIIME 2`](#analyzing-pacbio-hifi-mock-community-16s-data-with-qiime-2)
   - [Introduction](#introduction)
   - [ATCC MSA-1003 Mock Community](#atcc-msa-1003-mock-community)
